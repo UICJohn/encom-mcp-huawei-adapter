@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "encom-mcp-huawei-adapter"
+version = "0.1.0"
+description = "Huawei Cloud adapter for Encom MCP servers - FunctionGraph, CCE container deployment"
+authors = ["Encom Team"]
+readme = "README.md"
+license = "MIT"
+packages = [{ include = "encom_mcp_huawei", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+encom-mcp = { git = "https://github.com/wangchentech/encom-mcp.git", tag = "v0.1.0" }
+# NOTE: 本地开发时切换为路径引用:
+#   encom-mcp = { path = "../encom-mcp", develop = true }
+pydantic = ">=2.0.0"
+pydantic-settings = ">=2.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-asyncio = ">=0.24.0"
+ruff = ">=0.6.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

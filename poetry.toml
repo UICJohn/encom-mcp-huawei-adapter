@@ -1,0 +1,3 @@
+[tool.poetry]
+prefer-active-python = true
+virtualenvs.in-project = true
